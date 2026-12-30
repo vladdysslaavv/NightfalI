@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Nightfall</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="boot">
+<svg hidden>
+  <symbol id="bat" viewBox="0 0 128 128"><path d="M8 21.6 8.2 19.8 9.8 18.9 13 19.8 18 19.8 26.6 22.3 38.4 27.5 44.7 32.3 47.9 35.9 45.4 40.9 42.9 45.6 42.9 54.3 44.5 57.2 49.7 61.7 52.7 61.7 54.5 59.2 55.2 55.4 57.7 54.5 62.6 57.7 65.4 57.4 71 54.7 73.3 59.5 74.9 61.5 78.3 61.7 83 57.4 85.1 52.9 85.1 46.5 82.1 40.9 79.9 37.5 81.2 34.1 86.4 29.5 98.7 23 107.8 20.5 118.6 19.1 120 20.2 115.2 25.5 110.3 33.4 109.1 42.9 114.8 56.1 108.9 58.3 102.3 64.2 98.9 71 97.6 78.7 88.3 80.3 82.8 87.1 75.6 88.5 71.9 91.7 68.1 99.1 65.6 107.5 62.9 109.1 59.5 98.9 55.2 91 51.3 88.5 45 87.1 41.3 81.7 36.8 79.2 30 78.5 28.2 69.7 25.5 64.2 17.5 58.1 13.2 56.1 18 42.2 18 35.2 16.2 31.1Z"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+</svg>
+
+<canvas id="scene" width="960" height="680" aria-hidden="true"></canvas>
+
+<header>
+  <div class="drag pywebview-drag-region"></div>
+  <div class="brand"><svg class="fill" width="22" height="22"><use href="#bat"/></svg>Nightfall</div>
+  <nav>
+    <button class="icon" data-link="discord" aria-label="Discord"><svg class="fill" width="18" height="18" viewBox="-0.7 -0.7 25.4 25.4"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419s.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></button>
+    <button class="icon" data-link="telegram" aria-label="Telegram"><svg class="fill" width="18" height="18" viewBox="-0.65 -0.93 26.8 26.8"><path d="M22.4 2.9 1.9 10.8c-1.4.56-1.38 1.34-.25 1.68l5.25 1.64 2.02 6.2c.25.68.13.95.84.95.55 0 .79-.25 1.1-.55l2.64-2.57 5.5 4.06c1.01.56 1.74.27 1.99-.94l3.6-16.98c.37-1.48-.56-2.15-1.53-1.71zM7.75 13.75 19.3 6.45c.55-.33 1.05-.15.64.22l-9.9 8.93-.38 4.1z"/></svg></button>
+    <button class="icon" data-pop="faq" aria-label="Вопросы" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></button>
+    <button class="icon" data-pop="settings" aria-label="Настройки" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <i></i>
+    <button class="icon" id="minimize" aria-label="Свернуть"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+    <button class="icon" id="close" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg></button>
+  </nav>
+</header>
+
+<section class="pop glass" id="faq" inert>
+  <a href="#" class="title" data-link="repo">Откуда качается джарка клиента? (клик)</a>
+  <hr>
+  <dl>
+    <div><dt>Fabric Loader 0.18.5</dt><dd><a href="#" data-link="fabric">fabricmc.net</a></dd></div>
+    <div><dt>Fabric API 0.141.6</dt><dd><a href="#" data-link="fabric_api">Modrinth</a></dd></div>
+    <div><dt>In-Game Account Switcher 9.0.8</dt><dd><a href="#" data-link="ias">Modrinth</a></dd></div>
+    <div><dt>Sodium 0.8.13</dt><dd><a href="#" data-link="sodium">Modrinth</a></dd></div>
+    <div><dt>Sodium Extra 0.9.1</dt><dd><a href="#" data-link="sodium_extra">Modrinth</a></dd></div>
+    <div><dt>Java 25</dt><dd><a href="#" data-link="java">Oracle</a></dd></div>
+  </dl>
+  <hr>
+  <p>Новая версия ставится сама при запуске</p>
+</section>
+
+<section class="pop glass" id="settings" inert>
+  <div class="group">
+    <span class="label">Корневая папка</span>
+    <button class="field pick-root"><span class="root"></span><svg width="18" height="18"><use href="#folder"/></svg></button>
+  </div>
+  <div class="group">
+    <span class="label">Java</span>
+    <div class="seg" role="radiogroup" aria-label="Java">
+      <button role="radio" data-java="25">Java 25</button>
+      <button role="radio" data-java="own">Своя</button>
+    </div>
+    <div class="fold" id="own-java"><div><button class="field" id="pick-java"><span></span><svg width="18" height="18"><use href="#folder"/></svg></button></div></div>
+    <div class="fold" id="java-fail"><div><p id="java-error" role="alert"></p></div></div>
+  </div>
+  <button class="group switch" id="close-after" role="switch" aria-checked="false">Закрывать лаунчер после запуска<i></i></button>
+</section>
+
+<footer class="glass">
+  <div class="setup">
+    <button class="path pick-root"><svg width="20" height="20"><use href="#folder"/></svg><span class="root"></span></button>
+    <label class="ram">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 12v-2M12 18v-2M16 12v-2M16 18v-2M2 11h1.5M20 18v-2M20.5 11H22M4 18v-2M8 12v-2M8 18v-2M4 6H20Q22 6 22 8V14Q22 16 20 16H4Q2 16 2 14V8Q2 6 4 6Z"/></svg>
+      <span class="slider"><input id="ram" type="range" min="2" max="16" step="1" value="6" aria-label="Оперативная память, ГБ"></span>
+      <output id="ram-out"></output>
+    </label>
+  </div>
+  <div class="status">
+    <span id="message" aria-live="polite"></span>
+    <div class="flight" role="progressbar" aria-label="Загрузка" aria-valuemin="0" aria-valuemax="100"><svg class="fill" width="28" height="28"><use href="#bat"/></svg></div>
+    <output id="percent"></output>
+  </div>
+  <div class="actions"><button class="btn quiet" id="secondary"></button><button class="btn" id="primary"></button></div>
+</footer>
+
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
